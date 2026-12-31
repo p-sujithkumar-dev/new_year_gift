@@ -53,3 +53,11 @@ REAL SURPRISE:
 - Keep only one of demoMode / surpriseMode set to true.
 - Both false falls back to demo mode for safe testing.
 - Use VS Code Live Server because the browser fetches config.json.
+
+
+VIDEO END → WHATSAPP
+Edit config.json and replace whatsappPhone with your WhatsApp number including country code, digits only.
+Example format for India: 91 followed by the 10-digit mobile number (do not include + or spaces).
+After the video ends, the WhatsApp end card appears and redirects after the configured delay.
+If the number is still the placeholder, the end card stays visible and asks you to configure it.
+Video uses object-fit: contain so the complete frame stays visible on mobile and desktop without cropping.

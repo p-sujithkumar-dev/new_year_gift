@@ -1,6 +1,6 @@
 {
-  "demoMode": false,
-  "surpriseMode":true ,
+  "demoMode": true,
+  "surpriseMode": false,
   "demoCountdownSeconds": 15,
   "messageDurationSeconds": 1,
   "showVideoAfterMessages": true,

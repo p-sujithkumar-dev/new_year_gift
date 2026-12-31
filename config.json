@@ -1,7 +1,7 @@
 {
   "demoMode": true,
   "surpriseMode": false,
-  "demoCountdownSeconds": 5,
+  "demoCountdownSeconds": 15,
   "messageDurationSeconds": 1,
   "showVideoAfterMessages": true,
   "whatsappPhone": "91XXXXXXXXXX",

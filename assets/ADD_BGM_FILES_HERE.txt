@@ -1,7 +1,0 @@
-Add your two background music files in this folder:
-
-1. countdown-bgm.mp3  - plays during the countdown screen
-2. .mp3 - plays when the Memories Tree page appears
-
-Music settings (on/off, volume, loop) are controlled separately in audio.json.
-Some browsers block autoplay until the visitor taps the page; the Music button can start playback.

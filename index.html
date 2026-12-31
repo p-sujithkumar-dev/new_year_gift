@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#210d1b" />
+  <meta name="description" content="A special New Year surprise." />
+  <title>For My Princess ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#" aria-label="For My Princess">
+      <i class="fa-regular fa-heart"></i>
+      <span>For My Princess</span>
+      <i class="fa-regular fa-heart tiny-heart"></i>
+    </a>
+    <div class="surprise-pill">
+      <i class="fa-solid fa-crown"></i>
+      <span>A Special Surprise...</span>
+      <i class="fa-solid fa-heart"></i>
+    </div>
+  </header>
+
+  <main>
+    <section class="countdown-screen screen" id="countdownScreen">
+      <div class="content">
+        <div class="heart-divider"><span></span><i class="fa-regular fa-heart"></i><span></span></div>
+        <p class="kicker">A LITTLE MAGIC IS COMING</p>
+        <h1>New Year Countdown</h1>
+        <p class="subtitle">A new year... A new beginning... Together forever <i class="fa-regular fa-heart"></i></p>
+
+        <div class="timer" aria-label="Countdown to New Year 2027">
+          <article class="time-card">
+            <i class="time-icon fa-regular fa-calendar"></i>
+            <strong id="days">00</strong><span>Days</span>
+          </article>
+          <article class="time-card">
+            <i class="time-icon fa-regular fa-clock"></i>
+            <strong id="hours">00</strong><span>Hours</span>
+          </article>
+          <article class="time-card">
+            <i class="time-icon fa-solid fa-hourglass-half"></i>
+            <strong id="minutes">00</strong><span>Minutes</span>
+          </article>
+          <article class="time-card">
+            <i class="time-icon fa-solid fa-stopwatch"></i>
+            <strong id="seconds">00</strong><span>Seconds</span>
+          </article>
+        </div>
+
+        <div class="ready-pill"><i class="fa-solid fa-star"></i> Get Ready... Something Special Awaits! <i class="fa-regular fa-heart"></i></div>
+        <div class="bottom-divider"><span></span><i class="fa-regular fa-heart"></i><span></span></div>
+        <p class="stay-tuned">Stay Tuned, My Dear <em>Princess</em> <i class="fa-solid fa-heart"></i></p>
+        <div class="scroll-indicator" aria-hidden="true"><i class="fa-solid fa-angles-down"></i></div>
+      </div>
+    </section>
+
+    <section class="message-screen screen hidden" id="messageScreen" aria-live="polite">
+      <div class="message-wrap">
+        <div class="message-sparkle"><i class="fa-solid fa-sparkles"></i></div>
+        <h2 id="messageText" class="message-text"></h2>
+        <div class="message-rule"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+      </div>
+    </section>
+
+    <section class="video-screen screen hidden" id="videoScreen">
+      <video id="surpriseVideo" playsinline preload="auto">
+        <source src="assets/video.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <div class="video-overlay" id="videoOverlay">
+        <div class="video-ready">
+          <i class="fa-solid fa-heart"></i>
+          <p>Your surprise is waiting...</p>
+          <button id="playVideoButton" type="button"><i class="fa-solid fa-play"></i> Play my surprise</button>
+        </div>
+      </div>
+      <button class="sound-button hidden" id="soundButton" type="button"><i class="fa-solid fa-volume-high"></i> Enable sound</button>
+    </section>
+
+    <section class="whatsapp-screen screen hidden" id="whatsappScreen">
+      <div class="whatsapp-card">
+        <div class="whatsapp-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <p class="whatsapp-kicker">ONE MORE LITTLE MOMENT...</p>
+        <h2>Let's talk, my princess ❤️</h2>
+        <p class="whatsapp-copy">Your surprise is complete. Continue our New Year conversation on WhatsApp.</p>
+        <a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> Continue to WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

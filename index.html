@@ -87,19 +87,49 @@
       <button class="sound-button hidden" id="soundButton" type="button"><i class="fa-solid fa-volume-high"></i> Enable sound</button>
     </section>
 
-    <section class="whatsapp-screen screen hidden" id="whatsappScreen">
-      <div class="whatsapp-card">
-        <div class="whatsapp-icon"><i class="fa-brands fa-whatsapp"></i></div>
-        <p class="whatsapp-kicker">ONE MORE LITTLE MOMENT...</p>
-        <h2>Let's talk, my princess ❤️</h2>
-        <p class="whatsapp-copy">Your surprise is complete. Continue our New Year conversation on WhatsApp.</p>
-        <a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp"></i> Continue to WhatsApp
-        </a>
+    <section class="memories-screen screen hidden" id="whatsappScreen">
+      <div class="leaf-layer" id="leafLayer" aria-hidden="true"></div>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music"><i class="fa-solid fa-music" aria-hidden="true"></i> Music</button>
+      <div class="memories-inner">
+        <p class="memory-kicker"><i class="fa-solid fa-heart"></i> A YEAR FULL OF US <i class="fa-solid fa-heart"></i></p>
+        <h2 class="memory-title">Our 2026 Memories</h2>
+        <p class="memory-subtitle">ஒவ்வொரு புகைப்படத்திலும் ஓர் அழகான நினைவு… ❤️</p>
+
+        <div class="memory-tree" aria-label="Our memories photo tree">
+          <div class="tree-art" aria-hidden="true">
+            <svg viewBox="0 0 900 620" preserveAspectRatio="none">
+              <path class="tree-trunk" d="M450 610 C420 500 470 430 440 330 C410 245 450 190 450 115 M450 360 C365 310 300 250 225 185 M450 330 C535 270 610 210 685 145 M440 430 C350 405 270 360 165 300 M460 420 C555 390 650 340 745 275 M450 255 C385 205 350 145 330 85 M455 235 C520 180 555 120 575 65" />
+            </svg>
+          </div>
+          <div class="memory-grid">
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_1.png" alt="Our memory 1" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> உன் சிரிப்பைப் பார்த்த அந்த நொடி… என் நாளே அழகானது. ❤️</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_2.png" alt="Our memory 2" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> சின்னச் சின்ன தருணங்கள்… பெரிய பெரிய சந்தோஷங்களாய் மாறின. 💗</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_3.png" alt="Our memory 3" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> நினைவுகள் பல இருந்தாலும்… மனதில் நிற்பது நீ மட்டுமே. 🌹</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_4.png" alt="Our memory 4" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> உன்னுடன் கழிந்த நேரம்… காலம் நிறுத்திய கவிதை. ✨</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_5.png" alt="Our memory 5" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> தூரம் எவ்வளவு இருந்தாலும்… நினைவில் நீ அருகில்தான். ❤️</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_6.png" alt="Our memory 6" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> சொல்லாத வார்த்தைகளையும்… உன் கண்கள் சொல்லிவிடும். 🥹</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_7.png" alt="Our memory 7" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> ஒவ்வொரு நாளும் புதிது… உன்னால் ஒவ்வொரு நினைவும் இனிது. 💞</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_8.png" alt="Our memory 8" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> இந்தப் பயணம் முடிவதில்லை… இன்னும் பல நினைவுகள் காத்திருக்கின்றன. 🌙</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_9.png" alt="Our memory 9" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> உன்னுடன் பகிர்ந்த ஒரு நிமிடம் கூட… ஆயிரம் முறை நினைக்கத் தூண்டும். 💖</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_10.png" alt="Our memory 10" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> உன் அருகில் இருக்கும் அமைதியிலும்… ஆயிரம் சந்தோஷங்கள் இருக்கின்றன. 🌸</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_11.png" alt="Our memory 11" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> நம் சின்னச் சின்ன சண்டைகளும்… இனிய நினைவுகளாக மாறட்டும். 🥰</p></article>
+            <article class="memory-item"><div class="memory-photo"><img src="assets/love_12.png" alt="Our memory 12" loading="lazy"></div><p><i class="fa-solid fa-heart memory-poem-icon" aria-hidden="true"></i> 2026 நினைவுகள் அழகு… 2027-ல் இன்னும் பல கனவுகள் நனவாகட்டும். ❤️</p></article>
+          </div>
+        </div>
+
+        <section class="new-year-wish">
+          <span class="wish-ornament" aria-hidden="true"><i class="fa-solid fa-star"></i> <i class="fa-solid fa-heart"></i> <i class="fa-solid fa-star"></i></span>
+          <h3>2027 – நம் புதிய தொடக்கம்</h3>
+          <p class="wish-poem">ஓராண்டு முழுவதும் சேமித்த நினைவுகள்…<br>ஒவ்வொரு நினைவிலும் உன் அழகான புன்னகைகள்…<br>ஆண்டுகள் பல மாறினாலும்,<br>உன் மீது கொண்ட அன்பு மட்டும் மாறாமல்,<br><strong>நம் பயணம் என்றும் தொடரட்டும்…! ❤️</strong></p>
+          <p class="wish-sign">என்றும் உன் அன்புடன், அன்பு மாமா – சுஜித் ❤️</p>
+          <a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Continue our conversation</a>
+        </section>
       </div>
     </section>
   </main>
 
+  <audio id="countdownBgm" src="assets/countdown-bgm.mp3" preload="auto"></audio>
+  <audio id="memoryTreeBgm" src="assets/memory-tree-bgm.mp3" preload="auto"></audio>
   <script src="js/script.js"></script>
 </body>
 </html>

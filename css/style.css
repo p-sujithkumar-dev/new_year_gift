@@ -489,3 +489,62 @@ h1 {
   }
   .whatsapp-card { border-radius: 22px; }
 }
+
+
+/* 2026 memory tree finale */
+.memories-screen {
+  min-height: 100vh; min-height: 100svh; height: auto; overflow: hidden;
+  display: block; padding: 92px 24px 64px;
+  background: radial-gradient(ellipse at 50% 18%, rgba(111,35,73,.48), transparent 48%), linear-gradient(145deg,#160914,#260d20 55%,#100711);
+}
+.memories-inner { position:relative; z-index:1; width:min(1120px,100%); margin:0 auto; text-align:center; }
+.memory-kicker { color:#ff9cbe; letter-spacing:.24em; font-size:10px; font-weight:700; }
+.memory-title { margin:12px 0 8px; color:#fff4f7; font-size:clamp(32px,5vw,54px); font-weight:700; text-shadow:0 0 28px rgba(255,95,151,.25); }
+.memory-subtitle { color:#eac3d2; font-family:inherit; font-size:clamp(14px,2vw,17px); }
+.memory-tree { position:relative; margin:30px auto 10px; padding:20px 0 10px; }
+.tree-art { position:absolute; inset:0 3%; z-index:0; opacity:.5; pointer-events:none; }
+.tree-art svg { width:100%; height:100%; overflow:visible; }
+.tree-trunk { fill:none; stroke:#bd815d; stroke-width:15; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 12px rgba(236,153,106,.35)); }
+.memory-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 24px; align-items:start; }
+.memory-item { min-width:0; padding:12px 12px 14px; border:1px solid rgba(255,176,202,.3); border-radius:20px; background:rgba(46,13,34,.72); box-shadow:0 12px 30px rgba(0,0,0,.2); backdrop-filter:blur(8px); }
+.memory-item:nth-child(2n) { transform:translateY(26px); }
+.memory-photo { aspect-ratio:1/1; overflow:hidden; border-radius:50%; padding:5px; background:linear-gradient(135deg,#ffb2cb,#f5d18a,#b66c91); box-shadow:0 0 22px rgba(255,121,168,.2); }
+.memory-photo img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; background:#321327; color:#ffd6e2; }
+.memory-item p { margin:12px 2px 0; color:#ffe5ed; font-size:12px; line-height:1.8; }
+.new-year-wish { max-width:720px; margin:58px auto 0; padding:34px 26px 32px; border:1px solid rgba(255,160,192,.35); border-radius:26px; background:linear-gradient(135deg,rgba(67,20,48,.86),rgba(30,10,29,.92)); box-shadow:0 18px 55px rgba(0,0,0,.3),0 0 35px rgba(255,75,139,.1); }
+.wish-ornament { color:#ffc1d3; letter-spacing:.5em; }
+.new-year-wish h3 { margin:12px 0 18px; color:#ffd0df; font-size:clamp(22px,3vw,30px); }
+.wish-poem { color:#f8e3eb; font-size:clamp(14px,2vw,17px); line-height:2.1; }
+.wish-poem strong { color:#ff9cbd; }
+.wish-sign { margin:18px 0 24px; color:#ffc4d6; font-size:14px; }
+.leaf-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+.falling-leaf { position:absolute; top:-35px; color:#d8a56d; font-size:20px; opacity:.8; animation:leaf-fall linear forwards; filter:drop-shadow(0 2px 5px rgba(0,0,0,.25)); }
+@keyframes leaf-fall { 0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0} 10%{opacity:var(--leaf-opacity,.8)} 50%{transform:translate3d(var(--leaf-drift,35px),50vh,0) rotate(220deg)} 100%{transform:translate3d(calc(var(--leaf-drift,35px) * -1),110vh,0) rotate(520deg);opacity:0} }
+@media(max-width:850px){.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.memory-item:nth-child(2n){transform:none}.tree-art{inset:5% -8% 0;opacity:.25}}
+@media(max-width:480px){.memories-screen{padding:78px 14px 42px}.memory-grid{gap:14px 10px}.memory-item{padding:8px 8px 12px;border-radius:15px}.memory-item p{font-size:11px;line-height:1.65}.new-year-wish{margin-top:32px;padding:27px 16px;border-radius:20px}.wish-poem{line-height:1.95}}
+@media(prefers-reduced-motion:reduce){.falling-leaf{animation:none;display:none}}
+
+
+/* Memory finale: allow the full 12-photo page to scroll on every device. */
+html.memories-active { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; }
+body.memories-active { height: auto; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-y: auto; }
+body.memories-active main { min-height: 100vh; }
+.memories-screen { height: auto !important; min-height: 100vh; min-height: 100svh; overflow: visible !important; padding-bottom: max(64px, env(safe-area-inset-bottom)); }
+.memories-screen .leaf-layer { position: absolute; inset: 0 0 auto; height: 100%; min-height: 100%; overflow: hidden; }
+.memory-poem-icon { color: #ff8eb5; font-size: 10px; margin-right: 4px; filter: drop-shadow(0 0 5px rgba(255,120,170,.45)); }
+.wish-ornament i { margin: 0 5px; color: #ffc1d3; }
+.falling-leaf { display: block; color: #d8a56d; }
+.falling-leaf i { font-size: inherit; }
+.whatsapp-link i { font-size: 17px; }
+@media (max-width: 600px) {
+  .memories-screen { padding-top: 82px; padding-bottom: 48px; }
+  .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memory-item { overflow-wrap: anywhere; }
+  .memory-photo { width: 100%; }
+  .new-year-wish { margin-bottom: 12px; }
+}
+
+
+/* Background music control */
+.music-toggle { position: fixed; z-index: 30; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; background: rgba(68,18,42,.82); backdrop-filter: blur(12px); box-shadow: 0 6px 22px rgba(0,0,0,.18); cursor: pointer; font: inherit; }
+.music-toggle:focus-visible { outline: 3px solid #ffe1a8; outline-offset: 3px; }

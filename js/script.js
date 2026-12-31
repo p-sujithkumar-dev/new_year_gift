@@ -40,6 +40,12 @@ let config = { ...DEFAULT_CONFIG };
 let surpriseStarted = false;
 let messageIndex = 0;
 let demoEndsAt = null;
+let audioSettings = { enabled: true, countdown: { enabled: true, volume: 0.45, loop: true }, memoryTree: { enabled: true, volume: 0.55, loop: true } };
+const countdownBgm = document.getElementById("countdownBgm");
+const memoryTreeBgm = document.getElementById("memoryTreeBgm");
+countdownBgm.preload = "auto";
+memoryTreeBgm.preload = "auto";
+let musicStartedByUser = false;
 
 const pad = (value) => String(value).padStart(2, "0");
 
@@ -76,9 +82,15 @@ function startSurpriseSequence() {
 
 function showNextMessage() {
   if (messageIndex >= surpriseMessages.length) {
+    stopMusic(countdownBgm);
     messageScreen.classList.add("hidden");
     if (config.showVideoAfterMessages) {
+      // Countdown music must end before the surprise video appears.
+      stopMusic(countdownBgm);
+      setMusicButton(false);
       videoScreen.classList.remove("hidden");
+    } else {
+      openWhatsAppAfterVideo();
     }
     return;
   }
@@ -94,6 +106,8 @@ function showNextMessage() {
 }
 
 async function playSurpriseVideo() {
+  // Safety stop: never let countdown BGM continue into the video.
+  stopMusic(countdownBgm);
   videoOverlay.classList.add("hidden");
   surpriseVideo.controls = true;
   surpriseVideo.muted = false;
@@ -122,7 +136,10 @@ soundButton.addEventListener("click", async () => {
 
 function openWhatsAppAfterVideo() {
   videoScreen.classList.add("hidden");
+  startMemoryTreeMusic();
   whatsappScreen.classList.remove("hidden");
+  document.documentElement.classList.add("memories-active");
+  document.body.classList.add("memories-active");
 
   const phone = String(config.whatsappPhone || "").replace(/\D/g, "");
   const message = encodeURIComponent(config.whatsappMessage || "Happy New Year! ❤️");
@@ -132,21 +149,100 @@ function openWhatsAppAfterVideo() {
     const url = `https://wa.me/${phone}?text=${message}`;
     whatsappLink.href = url;
 
-    if (config.redirectToWhatsAppAfterVideo) {
-      const delay = Math.max(0, Number(config.whatsappRedirectDelaySeconds) || 0) * 1000;
-      window.setTimeout(() => {
-        window.location.href = url;
-      }, delay);
-    }
+    whatsappLink.removeAttribute("aria-disabled");
   } else {
-    // Keep the end card visible until the owner adds a real WhatsApp number in config.json.
     whatsappLink.removeAttribute("href");
     whatsappLink.setAttribute("aria-disabled", "true");
     whatsappLink.innerHTML = '<i class="fa-brands fa-whatsapp"></i> Add WhatsApp number in config.json';
   }
+  startLeafAnimation();
 }
 
 surpriseVideo.addEventListener("ended", openWhatsAppAfterVideo);
+
+function stopMusic(audio) {
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+function applyAudioSettings() {
+  const apply = (audio, setting) => {
+    if (setting.file) audio.src = setting.file;
+    audio.loop = setting.loop !== false;
+    audio.volume = Math.max(0, Math.min(1, Number(setting.volume ?? 0.5)));
+    audio.load();
+  };
+  apply(countdownBgm, audioSettings.countdown || {});
+  apply(memoryTreeBgm, audioSettings.memoryTree || {});
+}
+
+async function startCountdownMusic() {
+  if (!audioSettings.enabled || !audioSettings.countdown?.enabled) return;
+  try {
+    if (countdownBgm.paused) await countdownBgm.play();
+    setMusicButton(true);
+  } catch (error) {
+    setMusicButton(false, true);
+    console.warn("Countdown music needs a tap to start:", error);
+  }
+}
+
+async function startMemoryTreeMusic() {
+  stopMusic(countdownBgm);
+  if (!audioSettings.enabled || !audioSettings.memoryTree?.enabled) return;
+  try {
+    await memoryTreeBgm.play();
+    setMusicButton(true);
+  } catch (error) {
+    setMusicButton(false, true);
+    console.warn("Memory music needs a tap to start:", error);
+  }
+}
+
+function setMusicButton(playing, needsTap = false) {
+  const button = document.getElementById("musicToggle");
+  if (!button) return;
+  button.innerHTML = playing
+    ? '<i class="fa-solid fa-volume-high" aria-hidden="true"></i> Music On'
+    : '<i class="fa-solid fa-music" aria-hidden="true"></i> ' + (needsTap ? 'Tap for Music' : 'Music Off');
+  button.setAttribute("aria-label", playing ? "Turn music off" : "Turn music on");
+}
+
+async function startSelectedMusic() {
+  const isMemories = !whatsappScreen.classList.contains("hidden");
+  const audio = isMemories ? memoryTreeBgm : countdownBgm;
+  const setting = isMemories ? audioSettings.memoryTree : audioSettings.countdown;
+  if (!audioSettings.enabled || !setting?.enabled) return;
+  if (!audio.paused) {
+    audio.pause();
+    setMusicButton(false);
+    musicStartedByUser = false;
+    return;
+  }
+  try {
+    await audio.play();
+    musicStartedByUser = true;
+    setMusicButton(true);
+  } catch (error) {
+    musicStartedByUser = false;
+    setMusicButton(false, true);
+    console.error("Could not play music. Check the MP3 file path/format:", error);
+  }
+}
+
+// Start countdown BGM on the first real user interaction (browser autoplay policy).
+// Keep listening until playback succeeds; a failed early attempt must not consume the gesture.
+document.addEventListener("pointerdown", (event) => {
+  if (event.target.closest("#musicToggle")) return;
+  if (!musicStartedByUser && whatsappScreen.classList.contains("hidden") && videoScreen.classList.contains("hidden")) {
+    startSelectedMusic();
+  }
+});
+
+document.getElementById("musicToggle")?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  startSelectedMusic();
+});
 
 async function initialise() {
   try {
@@ -158,6 +254,11 @@ async function initialise() {
     console.warn("Using default demo settings. Run with VS Code Live Server to load config.json.", error);
   }
 
+  try {
+    const audioResponse = await fetch("audio.json", { cache: "no-store" });
+    if (audioResponse.ok) audioSettings = { ...audioSettings, ...(await audioResponse.json()) };
+  } catch (error) { console.info("Using default audio settings."); }
+  applyAudioSettings();
   // Demo has priority if both flags are accidentally enabled.
   if (config.demoMode) {
     config.surpriseMode = false;
@@ -170,8 +271,46 @@ async function initialise() {
     demoEndsAt = Date.now() + 15 * 1000;
   }
 
+  startCountdownMusic();
   updateCountdown();
   window.setInterval(updateCountdown, 250);
 }
 
 initialise();
+
+
+// Falling leaves are independently controlled by animation.json.
+async function startLeafAnimation() {
+  const layer = document.getElementById("leafLayer");
+  if (!layer) return;
+  let settings = { enabled: true, quantity: 22, speed: "slow", windEffect: true, opacity: 0.8 };
+  try {
+    const response = await fetch("animation.json", { cache: "no-store" });
+    if (response.ok) settings = { ...settings, ...(await response.json()).fallingLeaves };
+  } catch (error) { console.info("Using default leaf animation settings."); }
+  if (!settings.enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const count = Math.max(1, Math.min(60, Number(settings.quantity) || 22));
+  const durations = { slow: 12, normal: 8, fast: 5 };
+  const baseDuration = durations[settings.speed] || durations.slow;
+  const leaves = ["fa-leaf", "fa-leaf", "fa-seedling"];
+  for (let i = 0; i < count; i++) {
+    const leaf = document.createElement("span");
+    leaf.className = "falling-leaf";
+    leaf.innerHTML = `<i class="fa-solid ${leaves[i % leaves.length]}" aria-hidden="true"></i>`;
+    leaf.style.left = `${Math.random() * 100}%`;
+    leaf.style.animationDuration = `${baseDuration + Math.random() * 7}s`;
+    leaf.style.animationDelay = `${Math.random() * 8}s`;
+    leaf.style.setProperty("--leaf-opacity", String(Math.max(0.1, Math.min(1, Number(settings.opacity) || 0.8))));
+    leaf.style.setProperty("--leaf-drift", `${settings.windEffect ? Math.round(Math.random() * 90 - 45) : 0}px`);
+    layer.appendChild(leaf);
+    leaf.addEventListener("animationend", () => {
+      leaf.remove();
+      if (layer.isConnected && settings.enabled) {
+        const replacement = leaf.cloneNode(true);
+        replacement.style.left = `${Math.random() * 100}%`;
+        replacement.style.animationDelay = "0s";
+        layer.appendChild(replacement);
+      }
+    });
+  }
+}

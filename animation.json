@@ -1,0 +1,9 @@
+{
+  "fallingLeaves": {
+    "enabled": true,
+    "quantity": 24,
+    "speed": "slow",
+    "windEffect": true,
+    "opacity": 0.8
+  }
+}

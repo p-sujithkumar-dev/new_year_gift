@@ -61,3 +61,12 @@ Example format for India: 91 followed by the 10-digit mobile number (do not incl
 After the video ends, the WhatsApp end card appears and redirects after the configured delay.
 If the number is still the placeholder, the end card stays visible and asks you to configure it.
 Video uses object-fit: contain so the complete frame stays visible on mobile and desktop without cropping.
+
+
+2026 MEMORY TREE UPDATE
+-----------------------
+1. Add 12 photos inside the assets folder with these exact names: love_1.png through love_12.png.
+2. Each photo has its own Tamil poem caption in index.html; edit the caption text there if needed.
+3. Falling leaves are controlled separately in animation.json. Set enabled to false to switch them off.
+4. The final memory page appears after the video ends. The WhatsApp button uses whatsappPhone and whatsappMessage from config.json.
+5. Upload the updated project files to your GitHub Pages repository.

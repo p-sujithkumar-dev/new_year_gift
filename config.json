@@ -1,11 +1,11 @@
 {
   "demoMode": true,
   "surpriseMode": false,
-  "demoCountdownSeconds": 15,
+  "demoCountdownSeconds": 5,
   "messageDurationSeconds": 1,
   "showVideoAfterMessages": true,
-  "whatsappPhone": "917339127661",
-  "whatsappMessage": "Happy New Year 2027, my dear Karuva! \u2764\ufe0f",
+  "whatsappPhone": "91XXXXXXXXXX",
+  "whatsappMessage": "Happy New Year 2027, my dear princess! \u2764\ufe0f",
   "redirectToWhatsAppAfterVideo": true,
   "whatsappRedirectDelaySeconds": 2
 }

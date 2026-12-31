@@ -1,0 +1,16 @@
+Add your 12 photos to this assets folder using these exact filenames:
+
+love_1.png
+love_2.png
+love_3.png
+love_4.png
+love_5.png
+love_6.png
+love_7.png
+love_8.png
+love_9.png
+love_10.png
+love_11.png
+love_12.png
+
+The Memories Tree page displays all 12 photos, each with its own Tamil line.

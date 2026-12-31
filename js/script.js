@@ -230,14 +230,19 @@ async function startSelectedMusic() {
   }
 }
 
-// Start countdown BGM on the first real user interaction (browser autoplay policy).
-// Keep listening until playback succeeds; a failed early attempt must not consume the gesture.
-document.addEventListener("pointerdown", (event) => {
-  if (event.target.closest("#musicToggle")) return;
-  if (!musicStartedByUser && whatsappScreen.classList.contains("hidden") && videoScreen.classList.contains("hidden")) {
-    startSelectedMusic();
+// Automatically start the countdown when the page is ready.
+// Browsers may still block audible autoplay until the visitor interacts with the page.
+let countdownInterval = null;
+function beginCountdownAutomatically() {
+  if (countdownInterval || surpriseStarted) return;
+  if (config.demoMode) {
+    demoEndsAt = Date.now() + Math.max(5, Number(config.demoCountdownSeconds) || 15) * 1000;
   }
-});
+  // Attempt audio playback automatically; do not wait for a button click.
+  startCountdownMusic();
+  updateCountdown();
+  countdownInterval = window.setInterval(updateCountdown, 250);
+}
 
 document.getElementById("musicToggle")?.addEventListener("click", (event) => {
   event.stopPropagation();
@@ -271,9 +276,9 @@ async function initialise() {
     demoEndsAt = Date.now() + 15 * 1000;
   }
 
-  startCountdownMusic();
-  updateCountdown();
-  window.setInterval(updateCountdown, 250);
+  // No Start button: countdown and BGM attempt begin automatically.
+  renderTime(config.demoMode ? Math.max(5, Number(config.demoCountdownSeconds) || 15) : Math.ceil((NEW_YEAR_2027 - Date.now()) / 1000));
+  beginCountdownAutomatically();
 }
 
 initialise();
